@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year Sayangg 🤍</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Fredoka','Comic Sans MS',ui-rounded,system-ui,sans-serif;color:#7a5a20;text-align:center;min-height:100vh;overflow-x:hidden;
+background:#fffbe0 radial-gradient(#ffe88a 3px,transparent 4px) 0 0/38px 38px;display:flex;align-items:center;justify-content:center;padding:20px}
+.layar{display:none;width:100%;max-width:360px;position:relative;z-index:2}
+.layar.aktif{display:block;animation:muncul .5s}
+@keyframes muncul{from{opacity:0;transform:translateY(25px) scale(.95)}}
+@keyframes goyang{50%{transform:translateY(-10px) rotate(2deg)}}
+.foto{width:200px;height:200px;object-fit:cover;border-radius:50%;border:6px solid #fff;box-shadow:0 6px 18px #d9b44a88;animation:goyang 2.4s infinite;margin-bottom:16px}
+h1{font-size:25px;color:#d99a00;margin-bottom:10px;line-height:1.25}
+p{font-size:15px;line-height:1.6;margin-bottom:14px}
+.kartu{background:#fff;border:3px solid #ffe08a;border-radius:24px;padding:22px 16px}
+button{font:inherit;font-weight:bold;color:#7a5a20;background:#ffe57a;border:2px solid #f2c94c;border-radius:30px;padding:11px 24px;margin:5px;font-size:15px}
+button:active{transform:scale(.92)}
+#titik{font-size:clamp(16px,5.6vw,24px);letter-spacing:clamp(2px,1vw,4px);color:#f2b600;margin-bottom:12px;white-space:nowrap}
+.angka{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.angka button{background:#fffdf0;margin:0;border-radius:14px}
+.angka button:last-child{grid-column:2}
+.surat{background:#fff;border:3px solid #ffe08a;border-radius:20px;padding:18px;height:52vh;overflow-y:auto;text-align:left;margin-bottom:10px}
+#kado{font-size:130px;cursor:pointer;user-select:none}
+.balon{font-size:58px;cursor:pointer;display:inline-block;padding:0 6px;animation:goyang 2s infinite}
+#alasan{font-weight:bold;min-height:24px;margin-top:10px}
+.polaroid{background:#fff;padding:12px 12px 14px;border-radius:8px;box-shadow:0 8px 20px #d9b44a66;transform:rotate(-2deg);margin-bottom:12px;font-weight:bold}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:10px}
+.bar{height:20px;background:#fff;border:2px solid #f2c94c;border-radius:20px;overflow:hidden;margin-bottom:8px}
+#isi{height:100%;width:0;background:#ffd84d}
+.tiket{display:block;width:100%;margin:8px 0;border-style:dashed}
+.tiket.pilih{background:#c99a5b;color:#fff}
+#toples{font-size:100px;cursor:pointer;user-select:none}
+#hitung{font-size:38px;font-weight:bold;color:#d99a00;margin:12px 0}
+.maskot{display:block;margin:0 auto 14px;max-width:80%;height:210px;object-fit:contain;transform-origin:bottom;filter:drop-shadow(0 8px 10px #7a5a2040);cursor:pointer}
+.kartu .maskot{height:150px}
+.lompat{animation:lompat 1.3s infinite}
+.goyang{animation:ayun 1.8s ease-in-out infinite}
+.kenyal{animation:kenyal 1.5s ease-in-out infinite}
+.ngintip{animation:ngintip 2.8s ease-in-out infinite}
+@keyframes lompat{0%,100%{transform:scale(1.08,.92)}45%{transform:translateY(-28px) scale(.95,1.05)}75%{transform:scale(1)}}
+@keyframes ayun{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes kenyal{50%{transform:scale(1.07,.91)}}
+@keyframes ngintip{0%,100%{transform:translateX(-45px) rotate(-12deg)}50%{transform:translateX(45px) rotate(12deg)}}
+.pintu{position:relative;width:220px;height:220px;margin:0 auto 14px;overflow:hidden}
+.pintu img{position:absolute;bottom:0;left:40px;height:200px;animation:intip 2.6s ease-in-out infinite}
+.pintu div{position:absolute;left:10px;top:0;width:90px;height:220px;background:#b9806a;border:6px solid #96604e;border-radius:6px}
+@keyframes intip{0%,100%{transform:translateX(-25px) rotate(-6deg)}50%{transform:translateX(45px) rotate(6deg)}}
+.jatuh{position:fixed;top:-30px;pointer-events:none;z-index:1;opacity:.6;animation:jatuh linear forwards}
+@keyframes jatuh{to{transform:translateY(110vh) rotate(360deg)}}
+#pintu{display:flex;justify-content:center;align-items:flex-end;height:220px;margin-bottom:14px;overflow:hidden}
+#pintu b{width:80px;height:220px;background:#c99a5b;border-radius:10px 10px 0 0;position:relative;z-index:2}
+#pintu img{height:180px;margin-left:-70px;animation:intip 2.5s ease-in-out infinite}
+@keyframes intip{0%,100%{transform:translateX(0)}50%{transform:translateX(75px) rotate(8deg)}}
+.stiker{position:fixed;bottom:6px;width:82px;height:96px;object-fit:contain;object-position:bottom;z-index:3;transform-origin:bottom}
+.stiker.kiri{left:4px;animation:ayun 1.6s ease-in-out infinite}
+.stiker.kanan{right:4px;animation:lompat 1.5s infinite}
+body{padding-bottom:104px}
+</style>
+</head>
+<body>
+
+<audio id="lagu" src="lagu.mp3" autoplay loop preload="auto"></audio>
+<button id="musik" style="position:fixed;top:8px;right:8px;z-index:5;margin:0;padding:8px 12px">🔇</button>
+
+<section class="layar aktif kartu">
+  <h1>hallo sayanggg!!<br>ada kejutan nihh 🤍</h1>
+  <p>coba masukin passwordnya duluu hihiii</p>
+  <img class="maskot" id="penjaga" src="nutup.webp" alt="">
+  <div id="titik">♡♡♡♡♡♡♡♡</div>
+  <div class="angka" id="angka"></div>
+  <p id="clue" style="margin:12px 0 0;font-size:13px"></p>
+</section>
+
+<section class="layar">
+  <div id="pintu"><b></b><img src="hai.webp" alt=""></div>
+  <h1>WAAAAA!!<br>berhasil dibukaaa 😭🤍</h1>
+  <p>ternyata kamu masih inget passwordnya hihiii.</p>
+  <button onclick="lanjut()">tap disinii sayang ♡</button>
+</section>
+
+<section class="layar">
+  <img class="maskot" src="peluk.webp" alt="">
+  <h1>sayanggg, udah siap masuk ke tahun yang baru bareng aku??</h1>
+  <button onclick="lanjut()">OF COURSEEEE!!</button>
+  <button id="nanti">hmm pikir-pikir dulu</button>
+  <p id="rayu"></p>
+</section>
+
+<section class="layar">
+  <img class="maskot" src="goyang.webp" alt="">
+  <h1>YEAYYYY!!</h1>
+  <p>makasih udah mau buka kejutan kecil dari aku. sekarang siap-siap yaa, ada pesan spesial buat manusia favorit akuuu 🤍</p>
+  <button onclick="lanjut()">GASSS BUKA!! ♡</button>
+</section>
+
+<section class="layar">
+  <img class="maskot" src="singa.webp" alt="">
+  <h1>HAPPY NEW YEAR 2027!!</h1>
+  <p>new year, new memories, but still the same person i wanna spend my days with. YOUUU!!</p>
+  <button onclick="lanjut()">next surprise 🤍</button>
+</section>
+
+<section class="layar">
+  <img class="maskot kenyal" src="s6.webp" alt="" style="height:100px;margin-bottom:6px">
+  <h1>HAPPY NEW YEAR<br>SAYANGGG!!!</h1>
+  <div class="surat" style="height:42vh" id="surat"></div>
+  <button onclick="lanjut()">next surprise 🤍</button>
+</section>
+
+<section class="layar">
+  <img class="maskot" src="joget.webp" alt="">
+  <h1>CHEERS TO<br>2027!!</h1>
+  <p>makasih ya udah jadi salah satu cerita paling indah di hidup aku. i'm so lucky to have youuu! 🥹</p>
+  <p>more laughter, more hugs, more memories, and more us!!</p>
+  <button onclick="lanjut()">last one ♡</button>
+</section>
+
+<section class="layar">
+  <img class="maskot" src="dino.webp" alt="">
+  <h1>LET'S MAKE<br>2027 UNFORGETTABLE!!</h1>
+  <p>tahun baru, cerita baru, tapi orang favorit aku tetap kamu. see you in every beautiful moment, sayanggg!! 🤍</p>
+  <p>i love you, always. ♡</p>
+  <button onclick="location.reload()">replay ♡</button>
+</section>
+
+<script>
+// ====== GANTI BAGIAN INI ======
+const PIN = "15072026";   // 8 angka
+const CLUE = "clue: tanggal jadian kita 🤍";
+const SURAT = `selamat tahun baru sayangku🥳🤍
+
+hiiii sayanggg, selamat tahun baru yaaa!! akhirnya kita sampai juga di tahun yang baru. sebelum semuanya mulai sibuk lagi, aku mau nyempetin buat bilang sesuatu ke manusia paling spesial yang aku punya. iyaaa, kamuuu!! 😚
+
+pertama-tama, makasih banyak yaa udah hadir di hidup aku. makasih udah jadi bagian dari hari-hari aku, udah mau dengerin cerita random aku, nemenin aku, ngadepin sifat aku yang kadang ngeselin, dan tetep bertahan sama aku sampai sekarang. mungkin buat orang lain hal-hal itu sederhana, tapi buat aku semuanya berarti banget.
+
+jujur ya sayang, aku seneng banget bisa kenal kamu. dari sekian banyak orang yang mungkin cuma lewat di hidup aku, ternyata ada kamu yang berhasil jadi seseorang yang punya tempat spesial di hati aku. kinda crazy, right? hihiii 😭💕
+
+di tahun yang baru ini aku punya banyak harapan buat kita. aku pengen kita jadi lebih dewasa, lebih sabar, lebih terbuka, dan pastinya lebih ngerti satu sama lain. kalau ada masalah, semoga kita bisa ngobrol baik-baik, bukan malah saling diem atau menjauh. aku mau kita sama-sama belajar buat mempertahankan sesuatu yang udah kita bangun bareng.
+
+aku juga berharap semoga tahun ini jadi tahun yang baik buat kamu. semoga semua hal yang lagi kamu perjuangin bisa pelan-pelan tercapai. semoga langkah kamu selalu dimudahkan, rezeki kamu dilancarkan, kesehatan kamu dijaga, dan semua doa yang selama ini kamu simpan bisa menemukan jalannya buat terkabul. jangan terlalu keras sama diri sendiri yaa, sayang. kamu juga berhak istirahat dan bahagia.
+
+kalau nanti ada hari-hari yang berat, please remember that you are not alone. kamu punya aku yang siap dengerin cerita kamu, nemenin kamu, dan jadi tempat kamu pulang ketika dunia lagi terasa capek. kamu nggak harus selalu keliatan kuat di depan aku. kalau capek, cerita aja. kalau sedih, nggak apa-apa buat nangis. aku pengen kamu bisa jadi diri sendiri ketika sama aku.
+
+satu hal lagi yang pengen aku bilang, semoga di tahun ini kita punya lebih banyak kesempatan buat ketemu, bikin kenangan baru, pergi ke tempat-tempat lucu, foto bareng, ketawa sampai lupa waktu, dan melakukan banyak hal sederhana yang nantinya bakal kita rindukan. pokoknya aku mau lebih banyak cerita tentang kitaaa!! 🥹
+
+aku memang nggak bisa janji kalau semuanya bakal selalu indah. pasti ada hari ketika kita beda pendapat, ada salah paham, atau mungkin saling bikin kecewa. tapi aku mau kita selalu punya alasan buat memperbaiki semuanya. bukan tentang siapa yang paling benar, tapi tentang gimana caranya kita tetap saling memilih dan saling menghargai.
+
+thank you for being my favorite person. thank you for making ordinary days feel a little more special. aku harap kamu nggak pernah ngerasa kalau kehadiran kamu itu biasa aja buat aku, karena honestly, having you is one of my favorite things in life. 🤍
+
+so, let's start this new chapter together, shall we? semoga di 2027 ini kita masih bisa saling menggenggam, saling support, saling sayang, dan menciptakan banyak cerita yang bisa kita kenang nanti.
+
+sekali lagi, HAPPY NEW YEAR, MY LOVE!! semoga tahun ini lebih banyak bahagianya, lebih sedikit nangisnya, lebih banyak ketawanya, dan semoga aku masih jadi salah satu alasan kamu tersenyum setiap hari. hehe, agak narsis dikit gapapaa kan? 😭
+
+i love you, more than these words can explain. jangan bosen-bosen sama aku yaaa. let's make 2027 our beautiful chapter!! 🫶
+
+stay healthy, stay happy, and stay with me. love youuu so muchhhh, sayangggg!! 💗
+
+with lots of love,
+aku 🤍`;
+// ==============================
+
+const $ = id=>document.getElementById(id);
+const layar = document.querySelectorAll('.layar');
+let posisi = 0, isian = '';
+
+function lanjut(){
+  layar[posisi].classList.remove('aktif');
+  layar[++posisi].classList.add('aktif');
+  window.scrollTo(0,0); gantiStiker();
+  for(let i=0;i<12;i++) setTimeout(hujan,i*60);
+}
+
+$('clue').textContent=CLUE;
+$('surat').style.whiteSpace='pre-line';
+$('surat').textContent=SURAT;
+
+[1,2,3,4,5,6,7,8,9,0].forEach(a=>{
+  const b=document.createElement('button'); b.textContent=a;
+  b.onclick=()=>{
+    if(isian.length>=PIN.length) return;
+    isian+=a; $('titik').textContent='♥'.repeat(isian.length)+'♡'.repeat(PIN.length-isian.length);
+    if(isian.length===PIN.length) setTimeout(()=>{
+      if(isian===PIN) lanjut();
+      else{ $('penjaga').src='s2.webp'; $('clue').textContent='salahh 😭 coba lagi dongg'; $('titik').textContent='♡'.repeat(PIN.length); }
+      isian='';
+    },300);
+  };
+  $('angka').appendChild(b);
+});
+
+$('nanti').onclick=()=>{
+  $('rayu').textContent='LAHHH kok mikir-mikir 😭 ayoo dong sayang, masa nggak excited sama aku?!';
+  document.querySelectorAll('.layar')[2].querySelector('.maskot').src='s3.webp';
+};
+
+document.querySelectorAll('.maskot').forEach(x=>x.onclick=()=>x.animate([{scale:'1'},{scale:'1.2 .85'},{scale:'.9 1.15',translate:'0 -30px'},{scale:'1'}],600));
+
+function hujan(){
+  const h=document.createElement('span'); h.className='jatuh';
+  h.textContent=['💛','🤍','✨','🎀','🌸'][Math.random()*5|0];
+  h.style.left=Math.random()*95+'vw'; h.style.fontSize=12+Math.random()*14+'px';
+  h.style.animationDuration=3+Math.random()*4+'s';
+  document.body.appendChild(h); setTimeout(()=>h.remove(),7000);
+}
+setInterval(hujan,700);
+
+// ====== MUSIK OTOMATIS ======
+const lagu=$('lagu'), tombol=$('musik');
+lagu.volume=0.6;
+lagu.onplay=()=>tombol.textContent='🎵';
+lagu.onpause=()=>tombol.textContent='🔇';
+
+const putar=()=>lagu.play().catch(()=>{});
+
+putar(); // otomatis memutar lagu saat website dibuka
+
+// Jika autoplay diblokir browser, mulai saat sentuhan pertama
+document.addEventListener('click',e=>{
+  if(e.target!==tombol) putar();
+},{once:true});
+
+tombol.onclick=()=>lagu.paused?putar():lagu.pause();
+
+// stiker lucu di pojok, ganti tiap halaman
+const PASANG=[['s1','s4'],['s8','s11'],['s6','s9'],['s19','s20'],['s4','s8'],['s9','s1'],['s11','s6'],['s20','s19']];
+const stiker=['kiri','kanan'].map(s=>{const i=document.createElement('img');i.className='stiker '+s;i.alt='';document.body.appendChild(i);
+  i.onclick=()=>{for(let k=0;k<8;k++) setTimeout(hujan,k*70);};return i;});
+function gantiStiker(){stiker.forEach((i,k)=>i.src=PASANG[posisi][k]+'.webp');}
+gantiStiker();
+</script>
+</body>
+</html>
